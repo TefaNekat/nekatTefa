@@ -7,7 +7,7 @@ use App\Models\Jurusan;
 
 class JurusanSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $data = [
             ['nama' => 'Rekayasa Perangkat Lunak', 'slug' => 'rpl', 'deskripsi' => 'Fokus pada pengembangan aplikasi web dan mobile.', 'nomor_wa' => '081234567890'],
@@ -22,7 +22,10 @@ class JurusanSeeder extends Seeder
         ];
 
         foreach ($data as $item) {
-            Jurusan::create($item);
+            Jurusan::firstOrCreate(
+                ['slug' => $item['slug']],
+                $item,
+            );
         }
     }
 }

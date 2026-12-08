@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Jurusan;
 use App\Models\Produk;
 use App\Models\User;
 
@@ -22,6 +23,14 @@ class WhatsappMessageBuilder
         $pesan = $this->build($user, $produk);
 
         return 'https://wa.me/' . $this->formatNomor($nomorWa) . '?text=' . urlencode($pesan);
+    }
+
+    public function generateJurusanContactLink(Jurusan $jurusan): string
+    {
+        $pesan = "Halo Admin {$jurusan->nama}, saya tertarik dengan produk dari jurusan {$jurusan->nama}. "
+            . 'Mohon informasi lebih lanjut. Terima kasih.';
+
+        return 'https://wa.me/' . $this->formatNomor($jurusan->nomor_wa) . '?text=' . urlencode($pesan);
     }
 
     private function formatNomor(string $nomor): string
