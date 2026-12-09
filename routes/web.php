@@ -14,7 +14,7 @@ Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
 Route::post('/hubungi-admin/{produk}', [LeadController::class, 'store'])
-    ->middleware(['auth:web', \App\Http\Middleware\EnsureCustomerAuthenticated::class])
+    ->middleware(\App\Http\Middleware\EnsureCustomerAuthenticated::class)
     ->name('lead.store');
 
 Route::view('dashboard', 'dashboard')
